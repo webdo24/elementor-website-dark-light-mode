@@ -1,3 +1,125 @@
+<style>
+  /* --- থিম সুইচারের জন্য সংশোধিত CSS --- */
+
+:root {
+  /* সুইচারের কালার */
+  --switcher-bg-dark: #1E2A42; 
+  --switcher-bg-light: #EBF5FF; 
+  --switcher-accent: #2D6BFF; 
+  --switcher-icon-color-dark: #8A96B0; 
+  --switcher-icon-color-light: #4A5568; 
+}
+
+/* সুইচারের বাইরের মোড়ক (Wrapper) */
+.theme-switcher-wrapper {
+  display: inline-block;
+  margin: 0px;
+}
+
+/* লুকানো চেকবক্স */
+.theme-switcher-input {
+  display: none;
+}
+
+/* সুইচারের মূল ডিজাইন */
+.theme-switcher-label {
+  display: flex;
+  position: relative;
+  width: 50px; /* আপনার সেট করা সাইজ */
+  height: 25px; /* আপনার সেট করা সাইজ */
+  background-color: var(--switcher-bg-dark); 
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background-color 0.4s ease;
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* আইকনগুলোর স্টাইল */
+.switcher-icons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5px; /* ২৫ পিক্সেল হাইটের জন্য প্যাডিং একটু কমানো হলো */
+  box-sizing: border-box;
+  z-index: 1; /* আইকনগুলোকে নবের পেছনে রাখার জন্য */
+}
+
+.switcher-icons span {
+  display: flex;
+  width: 14px; /* ২৫ পিক্সেল হাইটের সাথে সামঞ্জস্যপূর্ণ সাইজ */
+  height: 14px; 
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.switcher-icons svg {
+  width: 100%;
+  height: 100%;
+}
+
+.icon-sun {
+  color: var(--switcher-icon-color-dark);
+  opacity: 0; 
+}
+
+.icon-moon {
+  color: var(--switcher-icon-color-light);
+  opacity: 1; 
+}
+
+/* স্লাইডিং Knob বাটনটি */
+.switcher-slider {
+  position: absolute;
+  top: 1.5px; /* ২৫ পিক্সেল ব্যাকগ্রাউন্ডের একদম মাঝে এলাইন করার জন্য */
+  left: 1.5px; 
+  width: 22px; 
+  height: 22px; 
+  background-color: var(--switcher-accent);
+  border-radius: 50%;
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  z-index: 2; /* z-rule ফিক্স করে z-index করা হলো */
+  pointer-events: none; /* ক্লিকের সুবিধার জন্য */
+}
+
+/* --- লাইট মোড অ্যাপ্লাইড হলে সুইচারের রূপ পরিবর্তন --- */
+
+/* ১. ব্যাকগ্রাউন্ডের কালার চেঞ্জ */
+.theme-switcher-input:checked + .theme-switcher-label {
+  background-color: var(--switcher-bg-light);
+}
+
+/* ২. স্লাইডিং Knob টি ডানে সরে যাবে (৫০ পিক্সেল উইডথ অনুযায়ী পারফেক্ট ক্যালকুলেশন) */
+.theme-switcher-input:checked + .theme-switcher-label .switcher-slider {
+  transform: translateX(25px); /* ৩০ পিক্সেল থেকে কমিয়ে ২৫ পিক্সেল করা হলো */
+}
+
+/* ৩. সূর্য আইকন দেখা যাবে */
+.theme-switcher-input:checked + .theme-switcher-label .icon-sun {
+  opacity: 1;
+  color: #FF9500; 
+}
+
+/* ৪. চাঁদ আইকন লুকানো থাকবে */
+.theme-switcher-input:checked + .theme-switcher-label .icon-moon {
+  opacity: 0;
+}
+
+/* এলিমেন্টর কন্টেইনার ফ্লেক্সিবল করার জন্য */
+.elementor-element.elementor-element-72cb677.elementor-widget.elementor-widget-html{
+    display: flex;
+    align-items: center; /* বাটনটিকে কন্টেইনারের লম্বালম্বিভাবে মাঝে রাখার জন্য */
+}
+</style>
+
+
+
+
 <div class="theme-switcher-wrapper">
   <input type="checkbox" id="theme-switcher" class="theme-switcher-input">
   <label for="theme-switcher" class="theme-switcher-label">
