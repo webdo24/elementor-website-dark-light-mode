@@ -1,0 +1,44 @@
+/* ১. ডিফল্ট ডার্ক মোড কালারসমূহ (আপনার সাইটের বর্তমান কোড অনুযায়ী) */
+:root {
+  --e-global-color-primary: #FFFFFF;
+  --e-global-color-secondary: #FF9500;
+  --e-global-color-text: #8A96B0;
+  --e-global-color-accent: #2D6BFF;
+  
+  /* এলিমেন্টর থেকে পাওয়া আপনার কাস্টম আইডিগুলো */
+  --e-global-color-66f0672: #1E2A42;   /* Border */
+  --e-global-color-1efb503: #0A0F1E;   /* Background */
+  --e-global-color-40073f0: #161D2F;   /* Card-Background */
+  --e-global-color-cb5335a: #2D6BFF14; /* Card-hover */
+  --e-global-color-9cf20fa: #5B8FFF;   /* Acend-Color */
+}
+
+/* ২. লাইট মোড কালারসমূহ (বাটনে ক্লিক করার পর যা কার্যকর হবে) */
+body.light-mode {
+  --e-global-color-primary: #0A0F1E;
+  --e-global-color-secondary: #E67E00;
+  --e-global-color-text: #4A5568;
+  --e-global-color-accent: #1A56DB;
+  
+  /* লাইট মোডের অল্টারনেটিভ কাস্টম কালার */
+  --e-global-color-66f0672: #E2E8F0;   /* Border */
+  --e-global-color-1efb503: #F8FAFC;   /* Background */
+  --e-global-color-40073f0: #FFFFFF;   /* Card-Background */
+  --e-global-color-cb5335a: #EBF5FF;   /* Card-hover */
+  --e-global-color-9cf20fa: #3B82F6;   /* Acend-Color */
+  
+  /* লাইট মোডে বডি টেক্সটের ডিফল্ট কালার ঠিক করার জন্য */
+  color: #4A5568 !important;
+}
+
+/* ৩. ব্যাকগ্রাউন্ড এবং টেক্সট ট্রানজিশন স্মুথ করার জন্য */
+body {
+  background-color: var(--e-global-color-1efb503) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* কিছু উইজেটের ব্যাকগ্রাউন্ড যদি লাইট মোডেও কালো থেকে যায়, তবে এটি তা ফিক্স করবে */
+body.light-mode .elementor-kit-7 {
+  background-color: var(--e-global-color-1efb503) !important;
+  color: var(--e-global-color-text) !important;
+}
