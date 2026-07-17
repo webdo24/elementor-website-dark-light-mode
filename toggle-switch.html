@@ -1,0 +1,67 @@
+<div class="theme-switcher-wrapper">
+  <input type="checkbox" id="theme-switcher" class="theme-switcher-input">
+  <label for="theme-switcher" class="theme-switcher-label">
+    <div class="switcher-icons">
+      <span class="icon-sun">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </span>
+      <span class="icon-moon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </span>
+    </div>
+    <div class="switcher-slider"></div>
+  </label>
+</div>
+
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const switcher = document.getElementById('theme-switcher');
+  const body = document.body;
+
+  // ব্রাউজার মেমরি চেক করা এবং ডিফল্ট মোড সেট করা
+  if (localStorage.getItem('theme') === 'light') {
+    body.classList.add('light-mode');
+    switcher.checked = true; // সুইচটি ডানে সরে যাবে (সকাল)
+  } else {
+    body.classList.remove('light-mode'); // নিশ্চিত হওয়া যে ডিফল্ট ডার্ক মোড
+    switcher.checked = false; // সুইচটি বামে থাকবে (রাত)
+  }
+
+  // সুইচ পরিবর্তনের সময় যা হবে
+  switcher.addEventListener('change', function () {
+    body.classList.toggle('light-mode');
+    
+    // মোড সেভ করা
+    if (this.checked) {
+      localStorage.setItem('theme', 'light');
+    } else {
+      localStorage.setItem('theme', 'dark');
+    }
+  });
+});
+</script>
+
+
+
+
+
+
+
+
+
+
